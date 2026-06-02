@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Deret Kuadrat — Naila Herva</title>
+
+  <!-- DIPERIKSA: path CSS benar jika file style.css satu folder dengan index.html -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <!-- Bunga Daisy -->
+  <div class="daisy daisy-1">
+    <div class="kelopak k1"></div>
+    <div class="kelopak k2"></div>
+    <div class="kelopak k3"></div>
+    <div class="kelopak k4"></div>
+    <div class="kelopak k5"></div>
+    <div class="putik"></div>
+  </div>
+
+  <div class="daisy daisy-2">
+    <div class="kelopak k1"></div>
+    <div class="kelopak k2"></div>
+    <div class="kelopak k3"></div>
+    <div class="kelopak k4"></div>
+    <div class="kelopak k5"></div>
+    <div class="kelopak k6"></div>
+    <div class="putik"></div>
+  </div>
+
+  <div class="daisy daisy-3">
+    <div class="kelopak k1"></div>
+    <div class="kelopak k2"></div>
+    <div class="kelopak k3"></div>
+    <div class="kelopak k4"></div>
+    <div class="kelopak k5"></div>
+    <div class="putik"></div>
+  </div>
+
+  <div class="daisy daisy-4">
+    <div class="kelopak k1"></div>
+    <div class="kelopak k2"></div>
+    <div class="kelopak k3"></div>
+    <div class="kelopak k4"></div>
+    <div class="kelopak k5"></div>
+    <div class="kelopak k6"></div>
+    <div class="putik"></div>
+  </div>
+
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="label-project">PROJECT MATEMATIKA DISKRIT</div>
+
+      <h1>Deret Kuadrat</h1>
+
+      <p>
+        Website pembelajaran interaktif tentang penjumlahan bilangan kuadrat dari 1 sampai n.
+        Lengkap dengan materi, rumus, contoh soal, kalkulator, pembuktian, dan kuis.
+      </p>
+
+      <div class="identitas">
+        <p><strong>Nama:</strong> Naila Herva</p>
+        <p><strong>NIM:</strong> 2508884</p>
+        <p><strong>Kelas:</strong> 2B</p>
+      </div>
+
+      <div class="header-actions">
+        <a href="#materi" class="btn-nav"> Mulai Materi</a>
+        <a href="#contoh-soal" class="btn-nav"> Contoh Soal</a>
+        <a href="#kuis" class="btn-nav"> Kerjakan Kuis</a>
+      </div>
+    </header>
+
+    <!-- Menu -->
+    <nav class="menu-bab">
+      <a href="#bab1">Bab 1</a>
+      <a href="#bab2">Bab 2</a>
+      <a href="#bab3">Bab 3</a>
+      <a href="#bab4">Bab 4</a>
+      <a href="#bab5">Bab 5</a>
+      <a href="#contoh-soal">Contoh</a>
+      <a href="#kuis">Kuis</a>
+      <a href="#tanya-materi">Tanya Materi</a>
+    </nav>
+
+    <!-- Materi -->
+    <main>
+      <section id="materi">
+        <div class="pengertian-card" id="bab1">
+          <div class="section-mini-label">BAB 1 — PENGERTIAN</div>
+          <h2> Pengertian Deret Kuadrat</h2>
+
+          <p>
+            <strong>Deret kuadrat</strong> adalah penjumlahan bilangan-bilangan kuadrat
+            secara berurutan. Bilangan kuadrat diperoleh dari hasil perkalian suatu
+            bilangan dengan dirinya sendiri.
+          </p>
+
+          <p>
+            Contohnya: 1² = 1, 2² = 4, 3² = 9, 4² = 16, 5² = 25, dan seterusnya.
+          </p>
+
+          <div class="rumus-box">
+            1² + 2² + 3² + 4² + ... + n²
+          </div>
+
+          <div class="ciri-grid">
+            <div class="ciri-item">✅ Setiap suku berbentuk kuadrat</div>
+            <div class="ciri-item">✅ Suku berasal dari bilangan asli</div>
+            <div class="ciri-item">✅ Memiliki rumus jumlah khusus</div>
+            <div class="ciri-item">✅ Dapat dibuktikan dengan induksi matematika</div>
+          </div>
+        </div>
+
+        <div class="pengertian-card" id="bab2">
+          <div class="section-mini-label">BAB 2 — RUMUS UTAMA</div>
+          <h2> Rumus Deret Kuadrat</h2>
+
+          <p>
+            Untuk menghitung jumlah deret kuadrat dari 1 sampai n, digunakan rumus:
+          </p>
+
+          <div class="rumus-box rumus-besar">
+            S<sub>n</sub> = n(n + 1)(2n + 1) / 6
+          </div>
+
+          <p><strong>Keterangan:</strong></p>
+
+          <div class="ciri-grid">
+            <div class="ciri-item">S<sub>n</sub> = jumlah deret kuadrat</div>
+            <div class="ciri-item">n = banyaknya suku</div>
+            <div class="ciri-item">2n + 1 = bagian dari pola rumus</div>
+            <div class="ciri-item">6 = pembagi tetap dalam rumus</div>
+          </div>
+
+          <p>
+            Rumus ini memudahkan perhitungan, terutama ketika nilai n besar.
+            Jadi, kita tidak perlu menjumlahkan semua suku satu per satu.
+          </p>
+        </div>
+
+        <div class="pengertian-card" id="bab3">
+          <div class="section-mini-label">BAB 3 — POLA DERET</div>
+          <h2> Pola Bilangan Kuadrat</h2>
+
+          <p>
+            Deret kuadrat terbentuk dari barisan bilangan kuadrat. Berikut contoh pola
+            sampai suku ke-5.
+          </p>
+
+          <table class="contoh-tabel">
+            <thead>
+              <tr>
+                <th>n</th>
+                <th>1</th>
+                <th>2</th>
+                <th>3</th>
+                <th>4</th>
+                <th>5</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr>
+                <td>n²</td>
+                <td>1²</td>
+                <td>2²</td>
+                <td>3²</td>
+                <td>4²</td>
+                <td>5²</td>
+              </tr>
+
+              <tr>
+                <td>Nilai</td>
+                <td>1</td>
+                <td>4</td>
+                <td>9</td>
+                <td>16</td>
+                <td>25</td>
+              </tr>
+
+              <tr>
+                <td>Jumlah</td>
+                <td>1</td>
+                <td>5</td>
+                <td>14</td>
+                <td>30</td>
+                <td>55</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="rumus-box">
+            1² + 2² + 3² + 4² + 5² = 55
+          </div>
+        </div>
+
+        <div class="pengertian-card" id="bab4">
+          <div class="section-mini-label">BAB 4 — KALKULATOR</div>
+          <h2> Kalkulator Deret Kuadrat</h2>
+
+          <p>
+            Masukkan nilai n untuk menghitung jumlah deret kuadrat dari 1 sampai n.
+          </p>
+
+          <div class="kalkulator">
+            <input type="number" id="nilaiN" placeholder="Masukkan nilai n" />
+
+            <!-- DIPERIKSA: fungsi hitungDeret() harus ada di script.js -->
+            <button type="button" onclick="hitungDeret()">Hitung</button>
+          </div>
+
+          <div class="hasil-kalkulator" id="hasilKalkulator">
+            Hasil perhitungan akan muncul di sini.
+          </div>
+        </div>
+
+        <div class="pengertian-card" id="bab5">
+          <div class="section-mini-label">BAB 5 — PEMBUKTIAN MANUAL</div>
+          <h2> Pembuktian Rumus Deret Kuadrat</h2>
+
+          <p>Rumus yang dibuktikan:</p>
+
+          <div class="rumus-box">
+            1² + 2² + 3² + ... + n² = n(n + 1)(2n + 1) / 6
+          </div>
+
+          <div class="pembuktian-box">
+            <h3>1. Basis Induksi</h3>
+            <p>Untuk n = 1:</p>
+            <p>Ruas kiri = 1² = 1</p>
+            <p>Ruas kanan = 1(1 + 1)(2(1) + 1) / 6 = 1</p>
+            <p>Karena ruas kiri = ruas kanan, maka rumus benar untuk n = 1.</p>
+
+            <h3>2. Asumsi Induksi</h3>
+            <p>Misalkan rumus benar untuk n = k:</p>
+            <p>1² + 2² + 3² + ... + k² = k(k + 1)(2k + 1) / 6</p>
+
+            <h3>3. Pembuktian untuk n = k + 1</h3>
+            <p>Tambahkan (k + 1)² pada kedua ruas:</p>
+            <p>1² + 2² + ... + k² + (k + 1)²</p>
+            <p>= k(k + 1)(2k + 1) / 6 + (k + 1)²</p>
+            <p>= (k + 1)(k + 2)(2k + 3) / 6</p>
+
+            <p>
+              Bentuk tersebut sama dengan rumus untuk n = k + 1.
+              Maka rumus deret kuadrat terbukti benar.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contoh Soal -->
+      <section class="pengertian-card" id="contoh-soal">
+        <div class="section-mini-label">CONTOH SOAL</div>
+        <h2> Contoh Soal Deret Kuadrat</h2>
+
+        <p>
+          Berikut adalah contoh soal deret kuadrat beserta pembahasannya.
+          Soal pada bagian contoh berbeda dengan soal pada kuis.
+        </p>
+
+        <div class="contoh-card">
+          <h3>Contoh 1 — Mudah</h3>
+          <p>Hitunglah jumlah deret kuadrat dari 1 sampai 6.</p>
+
+          <div class="kunci tampil">
+            S₆ = 6(6 + 1)(2(6) + 1) / 6<br />
+            S₆ = 6 × 7 × 13 / 6<br />
+            S₆ = <strong>91</strong>
+          </div>
+        </div>
+
+        <div class="contoh-card">
+          <h3>Contoh 2 — Mudah</h3>
+          <p>Hitunglah jumlah 1² + 2² + 3² + ... + 9².</p>
+
+          <div class="kunci tampil">
+            S₉ = 9(9 + 1)(2(9) + 1) / 6<br />
+            S₉ = 9 × 10 × 19 / 6<br />
+            S₉ = <strong>285</strong>
+          </div>
+        </div>
+
+        <div class="contoh-card">
+          <h3>Contoh 3 — Sedang</h3>
+          <p>Jumlah deret kuadrat dari 1 sampai 13 adalah?</p>
+
+          <div class="kunci tampil">
+            S₁₃ = 13(13 + 1)(2(13) + 1) / 6<br />
+            S₁₃ = 13 × 14 × 27 / 6<br />
+            S₁₃ = <strong>819</strong>
+          </div>
+        </div>
+
+        <div class="contoh-card">
+          <h3>Contoh 4 — Sulit</h3>
+          <p>
+            Seorang siswa menyusun pola persegi dari tahap 1 sampai tahap 16.
+            Banyak kotak tiap tahap mengikuti pola n². Berapa total seluruh kotak?
+          </p>
+
+          <div class="kunci tampil">
+            S₁₆ = 16(16 + 1)(2(16) + 1) / 6<br />
+            S₁₆ = 16 × 17 × 33 / 6<br />
+            S₁₆ = <strong>1496 kotak</strong>
+          </div>
+        </div>
+
+        <div class="contoh-card">
+          <h3>Contoh 5 — Cerita</h3>
+          <p>
+            Sebuah aplikasi belajar memberi poin harian dengan pola kuadrat.
+            Hari pertama mendapat 1² poin, hari kedua 2² poin, dan seterusnya sampai hari ke-20.
+            Berapa total poin yang diperoleh?
+          </p>
+
+          <div class="kunci tampil">
+            S₂₀ = 20(20 + 1)(2(20) + 1) / 6<br />
+            S₂₀ = 20 × 21 × 41 / 6<br />
+            S₂₀ = <strong>2870 poin</strong>
+          </div>
+        </div>
+
+        <a href="#kuis" class="btn-kuis"> Lanjut ke Kuis 5 Soal</a>
+      </section>
+
+      <!-- Kuis -->
+      <section id="kuis">
+        <div class="pengertian-card">
+          <div class="section-mini-label">KUIS INTERAKTIF</div>
+
+          <h2> Kuis Deret Kuadrat</h2>
+
+          <p>
+            Jawab 5 soal berikut. Pembahasan baru bisa dibuka setelah jawaban salah
+            sebanyak 2 kali pada soal yang sama.
+          </p>
+        </div>
+
+        <div class="skor-bar">
+          <div>
+            <div class="skor-angka" id="skor-txt">0 / 5</div>
+            <div class="skor-label">jawaban benar</div>
+          </div>
+
+          <div class="progress-track">
+            <div class="progress-fill" id="prog"></div>
+          </div>
+        </div>
+
+        <!-- Soal 1 -->
+        <div class="divider-label">Soal 1 — Mudah</div>
+
+        <div class="soal-card">
+          <div class="card-top">
+            <div class="nomor nm-mudah">1</div>
+            <span class="badge bd-mudah">Mudah</span>
+          </div>
+
+          <div class="soal-teks">
+            Hitunglah jumlah deret kuadrat dari 1 sampai 7.
+          </div>
+
+          <div class="deret-box">
+            1² + 2² + 3² + ... + 7²
+          </div>
+
+          <div class="jawaban-area">
+            <input type="number" class="input-jwb" id="j1" placeholder="Jawaban..." />
+
+            <!-- DIPERIKSA: fungsi cek() harus ada di script.js -->
+            <button type="button" class="btn-cek" onclick="cek(1, 140)">Periksa ↗</button>
+
+            <div class="feedback" id="fb1"></div>
+          </div>
+
+          <div class="kunci" id="kunci1">
+            S₇ = 7(7 + 1)(2(7) + 1) / 6<br />
+            S₇ = 7 × 8 × 15 / 6<br />
+            S₇ = <strong>140</strong>
+          </div>
+
+          <!-- DIPERIKSA: fungsi lihatKunci() harus ada di script.js -->
+          <button
+            type="button"
+            class="btn-lihat terkunci"
+            id="btnKunci1"
+            onclick="lihatKunci(1)"
+            disabled
+          >
+            🔒 pembahasan terkunci
+          </button>
+        </div>
+
+        <!-- Soal 2 -->
+        <div class="divider-label">Soal 2 — Sedang</div>
+
+        <div class="soal-card">
+          <div class="card-top">
+            <div class="nomor nm-sedang">2</div>
+            <span class="badge bd-sedang">Sedang</span>
+          </div>
+
+          <div class="soal-teks">
+            Hitunglah jumlah deret kuadrat dari 1 sampai 11.
+          </div>
+
+          <div class="deret-box">
+            1² + 2² + 3² + ... + 11²
+          </div>
+
+          <div class="jawaban-area">
+            <input type="number" class="input-jwb" id="j2" placeholder="Jawaban..." />
+            <button type="button" class="btn-cek" onclick="cek(2, 506)">Periksa ↗</button>
+            <div class="feedback" id="fb2"></div>
+          </div>
+
+          <div class="kunci" id="kunci2">
+            S₁₁ = 11(11 + 1)(2(11) + 1) / 6<br />
+            S₁₁ = 11 × 12 × 23 / 6<br />
+            S₁₁ = <strong>506</strong>
+          </div>
+
+          <button
+            type="button"
+            class="btn-lihat terkunci"
+            id="btnKunci2"
+            onclick="lihatKunci(2)"
+            disabled
+          >
+            🔒 pembahasan terkunci
+          </button>
+        </div>
+
+        <!-- Soal 3 -->
+        <div class="divider-label">Soal 3 — Sedang</div>
+
+        <div class="soal-card">
+          <div class="card-top">
+            <div class="nomor nm-sedang">3</div>
+            <span class="badge bd-sedang">Sedang</span>
+          </div>
+
+          <div class="soal-teks">
+            Tentukan jumlah 1² + 2² + 3² + ... + 14².
+          </div>
+
+          <div class="jawaban-area">
+            <input type="number" class="input-jwb" id="j3" placeholder="Jawaban..." />
+            <button type="button" class="btn-cek" onclick="cek(3, 1015)">Periksa ↗</button>
+            <div class="feedback" id="fb3"></div>
+          </div>
+
+          <div class="kunci" id="kunci3">
+            S₁₄ = 14(14 + 1)(2(14) + 1) / 6<br />
+            S₁₄ = 14 × 15 × 29 / 6<br />
+            S₁₄ = <strong>1015</strong>
+          </div>
+
+          <button
+            type="button"
+            class="btn-lihat terkunci"
+            id="btnKunci3"
+            onclick="lihatKunci(3)"
+            disabled
+          >
+            🔒 pembahasan terkunci
+          </button>
+        </div>
+
+        <!-- Soal 4 -->
+        <div class="divider-label">Soal 4 — Sulit</div>
+
+        <div class="soal-card">
+          <div class="card-top">
+            <div class="nomor nm-sulit">4</div>
+            <span class="badge bd-sulit">Sulit</span>
+          </div>
+
+          <div class="soal-teks">
+            Diketahui jumlah deret kuadrat sampai suku ke-12 adalah 650,
+            dan sampai suku ke-8 adalah 204. Berapakah jumlah 9² + 10² + 11² + 12²?
+          </div>
+
+          <div class="jawaban-area">
+            <input type="number" class="input-jwb" id="j4" placeholder="Jawaban..." />
+            <button type="button" class="btn-cek" onclick="cek(4, 446)">Periksa ↗</button>
+            <div class="feedback" id="fb4"></div>
+          </div>
+
+          <div class="kunci" id="kunci4">
+            Jumlah 9² sampai 12² dapat dihitung dengan:<br />
+            S₁₂ - S₈ = 650 - 204<br />
+            = <strong>446</strong>
+          </div>
+
+          <button
+            type="button"
+            class="btn-lihat terkunci"
+            id="btnKunci4"
+            onclick="lihatKunci(4)"
+            disabled
+          >
+            🔒 pembahasan terkunci
+          </button>
+        </div>
+
+        <!-- Soal 5 -->
+        <div class="divider-label">Soal 5 — Cerita</div>
+
+        <div class="soal-card">
+          <div class="card-top">
+            <div class="nomor nm-cerita">5</div>
+            <span class="badge bd-cerita">Cerita</span>
+          </div>
+
+          <div class="soal-teks">
+            Sebuah taman dibuat bertahap selama 18 hari.
+            Pada hari pertama dibuat 1² ubin, hari kedua 2² ubin,
+            hari ketiga 3² ubin, dan seterusnya sampai hari ke-18.
+            Berapa total ubin yang digunakan?
+          </div>
+
+          <div class="jawaban-area">
+            <input type="number" class="input-jwb" id="j5" placeholder="Jawaban..." />
+            <button type="button" class="btn-cek" onclick="cek(5, 2109)">Periksa ↗</button>
+            <div class="feedback" id="fb5"></div>
+          </div>
+
+          <div class="kunci" id="kunci5">
+            S₁₈ = 18(18 + 1)(2(18) + 1) / 6<br />
+            S₁₈ = 18 × 19 × 37 / 6<br />
+            S₁₈ = <strong>2109</strong>
+          </div>
+
+          <button
+            type="button"
+            class="btn-lihat terkunci"
+            id="btnKunci5"
+            onclick="lihatKunci(5)"
+            disabled
+          >
+            🔒 pembahasan terkunci
+          </button>
+        </div>
+      </section>
+
+      <!-- DIPERBAIKI:
+           Sebelumnya bagian tanya-box berada setelah </html>.
+           Itu salah karena elemen HTML harus berada di dalam <body>.
+           Sekarang dipindahkan ke dalam <main> agar JavaScript bisa membaca id-nya. -->
+      <section class="tanya-box" id="tanya-materi">
+        <h2> Tanya Materi Deret Kuadrat</h2>
+
+        <p>
+          Masukkan pertanyaan angka atau soal cerita tentang deret kuadrat.
+          Contoh: <strong>Hitung 1² + 2² + ... + 18²</strong>
+        </p>
+
+        <textarea id="pertanyaan" placeholder="Masukkan pertanyaan angka atau soal cerita tentang deret kuadrat..."></textarea>
+
+<div class="catatan-format">
+  <h3>📌 Catatan:</h3>
+  <p>Fitur Tanya Materi dapat menjawab soal deret kuadrat dengan format:</p>
+  <ol>
+    <li>1² + 2² + ... + n²</li>
+    <li>Deret kuadrat dari a sampai b</li>
+    <li>Suku ke-n deret kuadrat</li>
+    <li>Total pola kuadrat sampai hari ke-n</li>
+    <li>Mencari n dari jumlah deret kuadrat</li>
+  </ol>
+  <p><b>Maksimal n = 1000</b></p>
+</div>
+
+<button onclick="jawabPertanyaan()">Jawab Pertanyaan</button>
+
+        <div class="hasil-tanya" id="hasilTanyaDeret">
+          Jawaban akan muncul di sini.
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      © 2026 | Project Matematika Diskrit | Naila Herva
+    </footer>
+  </div>
+
+  <!-- DIPERIKSA:
+       Path JavaScript benar jika file script.js satu folder dengan index.html.
+       Letaknya sudah benar di bawah sebelum </body>. -->
+  <script src="script.js"></script>
+</body>
+</html>
