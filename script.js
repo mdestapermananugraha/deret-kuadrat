@@ -278,6 +278,244 @@ function jawabPertanyaan() {
   const soal = normalisasiSoal(inputAsli);
   const soalRapat = soal.replace(/\s+/g, "");
 
+// ==================================================
+// TAMBAHAN 1:
+// Soal selisih jumlah deret kuadrat + angka bebas
+// Bisa membaca:
+// - jumlah 10² + 11² + 12²
+// - jumlah 20² + 21² + 22²
+// - jumlah 100² + 101² + ... + 150²
+// - jumlah suku ke-9 sampai ke-12
+// - kalau tidak ada angka yang ditanyakan, pakai S besar - S kecil
+// ==================================================
+
+const polaSelisihJumlah =
+  soal.match(/sampai\s+suku\s+ke[-\s]*(\d+)\s*(?:adalah|=)\s*([\d.]+).*?sampai\s+suku\s+ke[-\s]*(\d+)\s*(?:adalah|=)\s*([\d.]+)/);
+
+if (polaSelisihJumlah) {
+  const n1 = parseInt(polaSelisihJumlah[1]);
+  const s1 = parseInt(polaSelisihJumlah[2].replaceAll(".", ""));
+  const n2 = parseInt(polaSelisihJumlah[3]);
+  const s2 = parseInt(polaSelisihJumlah[4].replaceAll(".", ""));
+
+  const bagianDitanya = soal.split("?").pop() || soal;
+
+  let angkaDitanya = [];
+
+  // Format: 100² + 101² + ... + 150²
+  const polaRentangTanya =
+    soalRapat.match(/(\d+)\^2\+(\d+)\^2\+\.\.\.\+(\d+)\^2/);
+
+  if (polaRentangTanya) {
+    const awal = parseInt(polaRentangTanya[1]);
+    const kedua = parseInt(polaRentangTanya[2]);
+    const akhir = parseInt(polaRentangTanya[3]);
+
+    if (kedua !== awal + 1) {
+      hasil.innerHTML = `
+        <h3>⚠️ Pola deret kurang tepat</h3>
+        <p>Setelah ${awal}² seharusnya ${awal + 1}².</p>
+      `;
+      return;
+    }
+
+    if (!cekBatas(hasil, awal) || !cekBatas(hasil, akhir)) return;
+
+    for (let i = awal; i <= akhir; i++) {
+      angkaDitanya.push(i);
+    }
+  }
+
+  // Format: jumlah suku ke-9 sampai ke-12
+  const polaSukuSampai =
+    soal.match(/suku\s+ke[-\s]*(\d+)\s*(?:sampai|hingga)\s*(?:suku\s+ke[-\s]*)?(\d+)/);
+
+  if (angkaDitanya.length === 0 && polaSukuSampai) {
+    const awal = parseInt(polaSukuSampai[1]);
+    const akhir = parseInt(polaSukuSampai[2]);
+
+    if (!cekBatas(hasil, awal) || !cekBatas(hasil, akhir)) return;
+
+    for (let i = awal; i <= akhir; i++) {
+      angkaDitanya.push(i);
+    }
+  }
+
+  // Format: 10² + 11² + 12²
+  if (angkaDitanya.length === 0) {
+    const daftarKuadratYangDitanya = soal.match(/\d+\^2/g);
+
+    if (daftarKuadratYangDitanya && daftarKuadratYangDitanya.length >= 2) {
+      angkaDitanya = daftarKuadratYangDitanya.map(item =>
+        parseInt(item.replace("^2", ""))
+      );
+    }
+  }
+
+  // Kalau ada angka kuadrat yang ditanyakan, hitung langsung
+  if (angkaDitanya.length >= 2) {
+    for (const angka of angkaDitanya) {
+      if (!cekBatas(hasil, angka)) return;
+    }
+
+    const totalLangsung = angkaDitanya.reduce((sum, angka) => {
+      return sum + angka * angka;
+    }, 0);
+
+    const deret = angkaDitanya.map(angka => `${angka}²`).join(" + ");
+    const hitung = angkaDitanya.map(angka => angka * angka).join(" + ");
+
+    hasil.innerHTML = `
+      <h3>✅ Soal yang terbaca:</h3>
+      <p>Diketahui jumlah deret kuadrat sampai suku ke-${n1} adalah <b>${s1}</b>, dan sampai suku ke-${n2} adalah <b>${s2}</b>.</p>
+
+      <h3>Yang ditanyakan:</h3>
+      <p>${deret}</p>
+
+      <h3>Perhitungan:</h3>
+      <p>${deret} = ${hitung}</p>
+      <p>${hitung} = <b>${totalLangsung}</b></p>
+
+      <h3>Jawaban:</h3>
+      <p>Jumlah ${deret} adalah <b>${totalLangsung}</b>.</p>
+    `;
+    return;
+  }
+
+  // Kalau tidak menulis angka kuadrat yang ditanyakan,
+  // pakai cara selisih S besar - S kecil.
+  const nBesar = Math.max(n1, n2);
+  const nKecil = Math.min(n1, n2);
+
+  const sBesar = n1 > n2 ? s1 : s2;
+  const sKecil = n1 > n2 ? s2 : s1;
+
+  const hasilSelisih = sBesar - sKecil;
+
+  hasil.innerHTML = `
+    <h3>✅ Soal yang terbaca:</h3>
+    <p>Mencari jumlah deret kuadrat dari suku ke-${nKecil + 1} sampai suku ke-${nBesar}.</p>
+
+    <h3>Diketahui:</h3>
+    <p>S<sub>${nBesar}</sub> = <b>${sBesar}</b></p>
+    <p>S<sub>${nKecil}</sub> = <b>${sKecil}</b></p>
+
+    <h3>Rumus:</h3>
+    <p>Jumlah suku ke-${nKecil + 1} sampai ke-${nBesar} = S<sub>${nBesar}</sub> - S<sub>${nKecil}</sub></p>
+
+    <h3>Perhitungan:</h3>
+    <p>${sBesar} - ${sKecil} = <b>${hasilSelisih}</b></p>
+
+    <h3>Jawaban:</h3>
+    <p>Jumlah suku ke-${nKecil + 1} sampai ke-${nBesar} adalah <b>${hasilSelisih}</b>.</p>
+  `;
+  return;
+}
+
+
+// ==================================================
+// TAMBAHAN 2:
+// Soal rumus barisan kuadrat lalu mencari suku tertentu
+// Contoh:
+// Diberikan barisan kuadrat a_n = n^2 + 3n + 2,
+// temukan suku ke-5.
+// ==================================================
+
+const polaRumusSuku =
+  soal.match(/[a-z]\s*_?\s*n\s*=\s*([n0-9\s\^\+\-\*\/.]+?)(?:\)|,|temukan|tentukan|cari).*?suku\s*ke[-\s]*(\d+)/);
+
+if (polaRumusSuku) {
+  const rumus = polaRumusSuku[1].trim();
+  const n = parseInt(polaRumusSuku[2]);
+
+  if (!cekBatas(hasil, n)) return;
+
+  const nilai = evaluasiRumusBarisan(rumus, n);
+
+  if (nilai === null) {
+    hasil.innerHTML = `
+      <h3>⚠️ Rumus belum bisa dibaca</h3>
+      <p>Gunakan format seperti:</p>
+      <p><b>a_n = n^2 + 3n + 2, temukan suku ke-5</b></p>
+    `;
+    return;
+  }
+
+  hasil.innerHTML = `
+    <h3>✅ Soal yang terbaca:</h3>
+    <p>Mencari suku ke-${n} dari barisan dengan rumus:</p>
+    <p><b>a<sub>n</sub> = ${rumus.replaceAll("^2", "²")}</b></p>
+
+    <h3>Substitusi:</h3>
+    <p>a<sub>${n}</sub> = ${rumus.replaceAll("n", `(${n})`).replaceAll("^2", "²")}</p>
+
+    <h3>Perhitungan:</h3>
+    <p>a<sub>${n}</sub> = <b>${nilai}</b></p>
+
+    <h3>Jawaban:</h3>
+    <p>Suku ke-${n} adalah <b>${nilai}</b>.</p>
+  `;
+  return;
+}
+
+
+// ==================================================
+// TAMBAHAN 3:
+// Mencari rumus barisan kuadrat dari beberapa suku
+// Contoh:
+// Tentukan rumus barisan kuadrat b_n jika diketahui
+// suku-sukunya adalah 1, 6, 15, 28, ...
+// ==================================================
+
+const polaRumusDariSuku =
+  soal.includes("rumus") &&
+  soal.includes("barisan") &&
+  soal.includes("kuadrat") &&
+  (soal.includes("suku-sukunya") || soal.includes("suku sukunya") || soal.includes("suku"));
+
+if (polaRumusDariSuku) {
+  const bagianSetelahAdalah = soal.split(/adalah|:/).pop();
+  const angkaSuku = bagianSetelahAdalah.match(/\d+/g);
+
+  if (!angkaSuku || angkaSuku.length < 4) {
+    hasil.innerHTML = `
+      <h3>⚠️ Data suku belum cukup</h3>
+      <p>Untuk mencari rumus barisan kuadrat, masukkan minimal 4 suku pertama.</p>
+      <p>Contoh: <b>1, 6, 15, 28, ...</b></p>
+    `;
+    return;
+  }
+
+  const suku = angkaSuku.slice(0, 4).map(Number);
+
+  const rumusKuadrat = cariRumusBarisanKuadrat(suku);
+
+  hasil.innerHTML = `
+    <h3>✅ Soal yang terbaca:</h3>
+    <p>Mencari rumus barisan kuadrat dari suku-suku:</p>
+    <p><b>${suku.join(", ")}, ...</b></p>
+
+    <h3>Selisih pertama:</h3>
+    <p>${suku[1]} - ${suku[0]} = ${suku[1] - suku[0]}</p>
+    <p>${suku[2]} - ${suku[1]} = ${suku[2] - suku[1]}</p>
+    <p>${suku[3]} - ${suku[2]} = ${suku[3] - suku[2]}</p>
+
+    <h3>Selisih kedua:</h3>
+    <p>${suku[2] - suku[1]} - ${suku[1] - suku[0]} = ${(suku[2] - suku[1]) - (suku[1] - suku[0])}</p>
+    <p>${suku[3] - suku[2]} - ${suku[2] - suku[1]} = ${(suku[3] - suku[2]) - (suku[2] - suku[1])}</p>
+
+    <h3>Bentuk umum:</h3>
+    <p>b<sub>n</sub> = an² + bn + c</p>
+
+    <h3>Hasil:</h3>
+    <p><b>${rumusKuadrat}</b></p>
+
+    <h3>Jawaban:</h3>
+    <p>Rumus barisan kuadratnya adalah <b>${rumusKuadrat}</b>.</p>
+  `;
+  return;
+}
+
   // 1. Format: Mencari n dari jumlah deret kuadrat
   // Contoh:
   // Jumlah 1² + 2² + ... + n² adalah 385. Tentukan n.
@@ -503,7 +741,7 @@ if (polaTotalSuku) {
     return;
   }
 
-  // Format rentang dengan titik-titik:
+// Format rentang dengan titik-titik:
 // Contoh:
 // 100² + 101² + ... + 150²
 // 100^2 + 101^2 + ⋯ + 150^2
@@ -898,4 +1136,88 @@ function buatTampilanPerhitungan(n, pangkat) {
   teks += " = <strong>" + total + "</strong>";
 
   return teks;
+}
+
+// ===============================
+// EVALUASI RUMUS BARISAN
+// Contoh: n^2 + 3n + 2
+// ===============================
+
+function evaluasiRumusBarisan(rumus, n) {
+  let ekspresi = rumus.toLowerCase();
+
+  ekspresi = ekspresi
+    .replaceAll(" ", "")
+    .replaceAll("^", "**")
+    .replace(/(\d+)n/g, "$1*n")
+    .replace(/n(\d+)/g, "n*$1");
+
+  // Keamanan sederhana: hanya izinkan angka, n, operator, dan tanda kurung
+  if (!/^[0-9n+\-*/().]+$/.test(ekspresi)) {
+    return null;
+  }
+
+  try {
+    return Function("n", "return " + ekspresi)(n);
+  } catch (error) {
+    return null;
+  }
+}
+
+
+// ===============================
+// CARI RUMUS BARISAN KUADRAT
+// Dari suku: U1, U2, U3, U4
+// Bentuk: Un = an² + bn + c
+// ===============================
+
+function cariRumusBarisanKuadrat(suku) {
+  const u1 = suku[0];
+  const u2 = suku[1];
+  const u3 = suku[2];
+
+  const beda1 = u2 - u1;
+  const beda2 = u3 - u2;
+  const bedaKedua = beda2 - beda1;
+
+  const a = bedaKedua / 2;
+  const b = beda1 - 3 * a;
+  const c = u1 - a - b;
+
+  return formatRumusKuadrat(a, b, c);
+}
+
+
+// ===============================
+// FORMAT RUMUS AGAR RAPI
+// Contoh: 2n² - n
+// ===============================
+
+function formatRumusKuadrat(a, b, c) {
+  let rumus = "bₙ = ";
+
+  // bagian an²
+  if (a === 1) {
+    rumus += "n²";
+  } else if (a === -1) {
+    rumus += "-n²";
+  } else {
+    rumus += `${a}n²`;
+  }
+
+  // bagian bn
+  if (b > 0) {
+    rumus += b === 1 ? " + n" : ` + ${b}n`;
+  } else if (b < 0) {
+    rumus += b === -1 ? " - n" : ` - ${Math.abs(b)}n`;
+  }
+
+  // bagian c
+  if (c > 0) {
+    rumus += ` + ${c}`;
+  } else if (c < 0) {
+    rumus += ` - ${Math.abs(c)}`;
+  }
+
+  return rumus;
 }
